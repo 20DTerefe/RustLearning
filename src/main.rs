@@ -7,5 +7,8 @@ fn main() {
     // println!("{}", s2);
 
     // Mutable references
-    
+    let mut count = 0;
+    let r = &mut count;
+    *r += 1; // the * "dereferences" r, "go to the value r points at and change it"
+    print!("{}", count);
 }
