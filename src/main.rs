@@ -7,8 +7,19 @@ fn main() {
     // println!("{}", s2);
 
     // Mutable references
-    let mut count = 0;
-    let r = &mut count;
-    *r += 1; // the * "dereferences" r, "go to the value r points at and change it"
-    print!("{}", count);
+    // let mut count = 0; // variables are immut by default
+    // // let r1 = &count -- only 1 mut or many immut (if immut is halfway reading, mut wil cause bad data)
+    // let r2 = &mut count; // creates mutable reference (read&write)
+    // *r2 += 1; // the * "dereferences" r, "go to the value r points at and change it"
+    // // * is needed to reach through the reference
+    // print!("{}", count);
+
+    // Options
+    let numbers = vec![1, 2, 3];
+    let fourth = numbers.get(3);
+
+    match fourth {
+        Some(value) => println!("Found: {}", value),
+        None => println!("Nothing there"),
+    }
 }
