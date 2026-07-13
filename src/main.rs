@@ -1,3 +1,5 @@
+// Rust is all about guaranteed safety
+
 fn main() {
     // Ownership vs clone vs reference
     // let s1 = String::from("photon");
@@ -33,15 +35,26 @@ fn main() {
     // ^ esp when values change and are random
 
     // Results - success of value or failure + explanation
-    let result1 = "42".parse::<i32>();
-    let result2 = "not a number".parse::<i32>();
-    println!("{:?}", result1);
-    println!("{:?}", result2); // parses (any function) can fail
+    // let result1 = "42".parse::<i32>();
+    // let result2 = "not a number".parse::<i32>();
+    // println!("{:?}", result1);
+    // println!("{:?}", result2); // parses (any function) can fail
 
-    match result1 {
-        Ok(value) => println!("Parsed: {}", value),
-        Err(e) => println!("Failed to parse: {}", e),
-    }
+    // match result1 {
+    //     Ok(value) => println!("Parsed: {}", value),
+    //     Err(e) => println!("Failed to parse: {}", e), // same template as Option
+    // }
+    // Err case isnt compile error or crash, system expects it and continues
+
+    // Structs
+    let p = Photon {
+        frequency: 6.0e14,
+        intensity: 1.0,
+    };
+
+    println!("Frequency: {}", p.frequency);
+    println!("Energy: {}", p.energy());
+    println!("Description: {}", p.describe());
 }
 
 // Option<f64> : number or nothing at all
@@ -55,4 +68,35 @@ fn max_kinetic_energy(frequency: f64, work_function: f64) -> Option<f64> {
     } else {
         None
     }
+}
+
+struct Photon { // for properties
+    frequency: f64,
+    intensity: f64,
+}
+
+// a type can have different impl blocks (shared, reusable "contract" of behaviour and for others to implement)
+impl Photon { // for functions
+    fn energy(&self) -> f64 { // &self is like this in c#, & means its borrowing
+        // if needing to edit the self then it would be &mut self
+        const PLANCK: f64 = 6.626e-34;
+        PLANCK * self.frequency
+    }
+}
+
+// Traits
+// like a parent class (abstract class)
+trait Describable { // Trait is a contract (any type that implements this trait has these methods)
+    fn describe(&self) -> String;
+}
+
+impl Describable for Photon {
+    fn describe(&self) -> String {
+        format!("A photon with frequency {}", self.frequency)
+    }
+}
+
+fn print_description(item: &impl Describable) { // accepts any item that implements Describable as long as it has describe() method
+    // shared behaviour without needing OOP inheritance
+    println!("{}", item.describe());
 }
